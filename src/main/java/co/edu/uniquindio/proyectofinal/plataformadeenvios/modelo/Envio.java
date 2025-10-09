@@ -1,5 +1,7 @@
 package co.edu.uniquindio.proyectofinal.plataformadeenvios.modelo;
 
+import co.edu.uniquindio.proyectofinal.plataformadeenvios.modelo.enums.Estado;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -9,11 +11,11 @@ public class Envio {
     private Direccion origen;
     private Direccion destino;
     private double pesoKg;
-    private dimensiones;
+    private Dimenciones dimensiones;
     private double costo;
     private Estado estado;
     private LocalDate fechaCreacion;
     private LocalDate fechaEstimadoEntrega;
-    private ArrayList<ServicioAdicional> servicioAdicional=new ArrayList<>();
+    private ArrayList<String> servicioAdicional=new ArrayList<>();
 
 }

@@ -30,6 +30,43 @@ public class EmpresaLogistica {
         return instancia;
     }
 
+    public boolean crearUsuario(String idUsuario,
+                                String nombre,
+                                String correo,
+                                String telefono,
+                                Direccion direccion){
+        Usuario usuarioEncontrado= obtenerUsuario(idUsuario);
+        if(usuarioEncontrado == null){
+            Usuario usuario= getBuildUsuario(idUsuario,nombre,correo,telefono,direccion);//4.se crea el usuario con el metodo Builder
+            getUsuarios().add(usuario);
+            return true;
+        }
+        return false;
+
+    }
+    public Usuario obtenerUsuario(String IdUsuario){
+        Usuario usuario = null;
+        for(Usuario usuario1: getUsuarios()){
+            if(usuario1.getIdUsuario().equals(IdUsuario)){
+                usuario = usuario1;
+                break;
+            }
+        }
+        return usuario;
+    }
+    //3. se usa Builder para crear un usuario
+    private Usuario getBuildUsuario(String idUsuario, String nombre, String correo,
+                                    String telefono, Direccion direccion) {
+        return Usuario.builder()
+                .idUsuario(idUsuario)
+                .nombre(nombre)
+                .correo(correo)
+                .telefono(telefono)
+                .direccion(direccion)
+                .build();
+
+    }
+
     public String getNombre() {
         return nombre;
     }
